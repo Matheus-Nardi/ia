@@ -1,0 +1,9 @@
+name: SMTP_Iris_MLP
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      config_file: {type: str, default: "experimentos/default.yaml"}
+    command: "python src/train.py --config {config_file}"

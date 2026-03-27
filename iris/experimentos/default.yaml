@@ -1,0 +1,11 @@
+# Default Configuration for Iris MLP
+experiment_name: "SMTP_Iris_MLP"
+train:
+  learning_rate: 0.001
+  hidden_size: 4
+  num_epochs: 200
+  random_state: 42
+
+data:
+  test_size: 0.2
+  val_size: 0.2
