@@ -75,6 +75,10 @@ def main():
         "test_size": args.test_size or data_config.get("test_size", 0.2),
         "val_size": args.val_size or data_config.get("val_size", 0.2)
     }
+
+    # Log description/objective if available
+    description = config.get("description", "No objective specified.")
+    mlflow.set_tag("objective", description)
     
     # Set seed for reproducibility
     torch.manual_seed(params["random_state"])
@@ -83,7 +87,12 @@ def main():
     os.makedirs("artifacts", exist_ok=True)
     
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    X, y = load_data()
+    
+    # Dynamic data loading based on config
+    source = data_config.get("source", "iris")
+    csv_path = data_config.get("csv_path", None)
+    X, y = load_data(source=source, csv_path=csv_path)
+    
     train_model(params, device, None, X, y)
 
 def train_model(params, device, scaler, X, y):

@@ -5,12 +5,23 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from typing import Tuple
 
-def load_data() -> Tuple[np.ndarray, np.ndarray]:
-    """Load dataset from sklearn."""
-    from sklearn.datasets import load_iris
-    iris = load_iris()
-    X, y = iris.data, iris.target
-    return X, y
+def load_data(source: str = "iris", csv_path: str = None) -> Tuple[np.ndarray, np.ndarray]:
+    """Load dataset from sklearn or CSV."""
+    if source == "iris":
+        from sklearn.datasets import load_iris
+        data = load_iris()
+        return data.data, data.target
+    elif source == "wine":
+        from sklearn.datasets import load_wine
+        data = load_wine()
+        return data.data, data.target
+    elif source == "csv" and csv_path:
+        df = pd.read_csv(csv_path)
+        X = df.iloc[:, :-1].values
+        y = df.iloc[:, -1].values
+        return X, y
+    else:
+        raise ValueError(f"Fonte de dados desconhecida: {source}")
 
 def preprocess_data(X: np.ndarray, y: np.ndarray, test_size: float = 0.2, val_size: float = 0.2, random_state: int = 42):
     """Split and preprocess data."""

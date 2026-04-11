@@ -1,0 +1,20 @@
+# Experimento: Sensibilidade à Taxa de Aprendizado
+# Pergunta Objetiva: "Uma taxa de aprendizado alta (0.05) causa divergência ou apenas acelera a convergência inicial?"
+
+experiment_name: "SMTP_Iris_MLP"
+
+# Objetivo do Experimento
+description: "Optimization: Testar o limite de estabilidade com Learning Rate alta (0.05)."
+
+# Parâmetros de Redes Neurais
+train:
+  learning_rate: 0.05     # 10x maior que o baseline
+  hidden_size: 8
+  num_epochs: 100         # Menos épocas pois esperamos que converja mais rápido (ou diverja)
+  random_state: 42
+
+# Divisão dos Dados
+data:
+  source: "iris"
+  test_size: 0.2
+  val_size: 0.2

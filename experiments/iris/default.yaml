@@ -1,0 +1,21 @@
+# Configuração Base para o Treinamento do Modelo Iris MLP
+# Este experimento atua como nosso ponto de partida (baseline).
+
+# Nome do experimento no MLflow para agrupamento de rodadas
+experiment_name: "SMTP_Iris_MLP"
+
+# Descrição detalhada do objetivo (será logada como TAG 'objective')
+description: "Baseline: Estabelecer performance padrão com arquitetura simples (8 neurônios, 150 épocas)."
+
+# Parâmetros de Redes Neurais
+train:
+  learning_rate: 0.005    # Taxa de aprendizado do otimizador Adam
+  hidden_size: 8         # Número de neurônios na camada oculta
+  num_epochs: 150         # Total de vezes que o modelo verá todo o dataset
+  random_state: 42       # Garantia de reprodutibilidade dos pesos e splits
+
+# Divisão dos Dados
+data:
+  source: "iris"          # Fonte do dataset (iris, wine, ou csv)
+  test_size: 0.2          # 20% dos dados reservados para o teste final
+  val_size: 0.2           # 20% dos dados para validação durante o treino

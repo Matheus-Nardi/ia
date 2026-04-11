@@ -1,13 +1,9 @@
-name: SMTP
+name: SMTP_Unified_Pipeline
 
 conda_env: conda.yaml
 
 entry_points:
   main:
     parameters:
-      dataset: {type: string, default: "data/raw/dataset.csv"}
-      target: {type: string, default: "target"}
-      learning_rate: {type: float, default: 0.1}
-      n_estimators: {type: int, default: 100}
-      random_state: {type: int, default: 42}
-    command: "python src/train.py --dataset {dataset} --target {target} --learning_rate {learning_rate} --n_estimators {n_estimators} --random_state {random_state}"
+      config_file: {type: str, default: "experiments/iris/default.yaml"}
+    command: "python src/train.py --config {config_file}"

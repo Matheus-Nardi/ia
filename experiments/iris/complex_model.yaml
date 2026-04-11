@@ -1,0 +1,20 @@
+# Experimento: Modelo de Alta Capacidade (Complex Mode)
+# Hipótese: "Aumentar drasticamente o número de neurônios ajudará o modelo a capturar padrões mais finos nos dados do Iris?"
+
+experiment_name: "SMTP_Iris_MLP"
+
+# Objetivo do Experimento
+description: "Model Complexity: Avaliar se um hidden_size de 32 (4x o baseline) reduz o erro de validação."
+
+# Parâmetros de Redes Neurais
+train:
+  learning_rate: 0.001    # LR menor para maior estabilidade em modelos complexos
+  hidden_size: 32         # 32 neurônios (vs 8 do baseline)
+  num_epochs: 300         # Mais épocas para permitir a convergência do modelo maior
+  random_state: 42
+
+# Divisão dos Dados (Mantida para comparação justa)
+data:
+  source: "iris"
+  test_size: 0.2
+  val_size: 0.2
